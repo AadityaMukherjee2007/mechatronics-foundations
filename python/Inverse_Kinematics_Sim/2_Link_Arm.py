@@ -32,6 +32,45 @@ def screen_to_world(p):
     p[1] = BASE[1] - p[1]
     return p
 
+def get_arm_coordinates(mouse_pos):
+    target = screen_to_world(list(mouse_pos))
+
+    if check_solvability(mouse_pos):
+        D = compute_D(target)
+    
+        theta2 = compute_theta_2(D)
+        theta1 = compute_theta_1(target, theta2)
+
+        if mouse_pos[0] < SCREEN_WIDTH / 2:
+            elbow_ang = theta1[0]
+        else:
+            elbow_ang = theta1[1]
+
+        elbow = BASE + pygame.Vector2(L1 * math.cos(elbow_ang), -1 * L1 * math.sin(elbow_ang))
+        tip = BASE + pygame.Vector2(
+            L1 * math.cos(theta1[0]) + L2 * math.cos(theta1[0] + theta2[0]), 
+            -1 * (L1 * math.sin(theta1[0]) + L2 * math.sin(theta1[0] + theta2[0]))
+        )
+    else:
+        d = distance(BASE, mouse_pos)
+        base_ang = -1 * math.atan2(mouse_pos[1] - BASE[1], mouse_pos[0] - BASE[0])
+        if math.fabs(L1 - L2) < d:
+            elbow = BASE + pygame.Vector2(L1 * math.cos(base_ang), -1 * L1 * math.sin(base_ang))
+            tip = BASE + pygame.Vector2(
+                L1 * math.cos(base_ang) + L2 * math.cos(base_ang), 
+                -1 * (L1 * math.sin(base_ang) + L2 * math.sin(base_ang))
+            )
+        else:
+            if L1 >= L2:
+                elbow = BASE + pygame.Vector2(L1 * math.cos(base_ang), -1 * L1 * math.sin(base_ang))
+                tip = BASE + pygame.Vector2(
+                    L1 * math.cos(base_ang) + L2 * math.cos(base_ang + math.radians(180)), 
+                    -1 * (L1 * math.sin(base_ang) + L2 * math.sin(base_ang + math.radians(180)))
+                )
+            else:
+                elbow, tip = (None, None), (None, None)
+    return (elbow, tip)
+
 
 def main():
     pygame.init()
@@ -47,7 +86,8 @@ def main():
     pygame.draw.line(screen, (255, 0, 255), BASE, elbow, 2)
     pygame.draw.line(screen, (255, 0, 255), elbow, tip, 2)
     pygame.display.flip()
-    
+
+    old_elbow, old_tip = elbow, tip
 
     while running:
         for event in pygame.event.get():
@@ -58,39 +98,19 @@ def main():
 
         if pygame.mouse.get_pressed()[0]:
             mouse_pos = pygame.mouse.get_pos()
-            target = screen_to_world(list(mouse_pos))
-
             print(f"Mouse: {mouse_pos}")
-
-            if check_solvability(mouse_pos):
-                D = compute_D(target)
+            elbow, tip = get_arm_coordinates(mouse_pos)
             
-                theta2 = compute_theta_2(D)
-                theta1 = compute_theta_1(target, theta2)
-
-                if mouse_pos[0] < 300:
-                    elbow_ang = theta1[0]
-                else:
-                    elbow_ang = theta1[1]
-
-                elbow = BASE + pygame.Vector2(L1 * math.cos(elbow_ang), -1 * L1 * math.sin(elbow_ang))
-                tip = BASE + pygame.Vector2(
-                    L1 * math.cos(theta1[0]) + L2 * math.cos(theta1[0] + theta2[0]), 
-                    -1 * (L1 * math.sin(theta1[0]) + L2 * math.sin(theta1[0] + theta2[0]))
-                )
-            else:
-                base_ang = -1 * math.atan2(mouse_pos[1] - BASE[1], mouse_pos[0] - BASE[0])
-                elbow = BASE + pygame.Vector2(L1 * math.cos(base_ang), -1 * L1 * math.sin(base_ang))
-                tip = BASE + pygame.Vector2(
-                    L1 * math.cos(base_ang) + L2 * math.cos(base_ang), 
-                    -1 * (L1 * math.sin(base_ang) + L2 * math.sin(base_ang))
-                )
 
         pygame.draw.circle(screen, (255, 0, 255), mouse_pos, 5, 2)
 
-        
-        pygame.draw.line(screen, (255, 0, 255), BASE, elbow, 2)
-        pygame.draw.line(screen, (255, 0, 255), elbow, tip, 2)
+        if elbow == (None, None) and tip == (None, None):
+            elbow, tip = old_elbow, old_tip
+        else:
+            old_elbow, old_tip = elbow, tip
+
+        pygame.draw.line(screen, (255, 0, 255), BASE, elbow, 3)
+        pygame.draw.line(screen, (255, 0, 255), elbow, tip, 3)
 
 
         pygame.display.flip()
