@@ -1,1 +1,2 @@
-# mechatronics-foundations
+### Sensors:
+- MPU6050

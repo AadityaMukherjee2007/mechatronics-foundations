@@ -1,4 +1,6 @@
 /home/aadityamukherjee/mechatronics-foundations/pico-sensor-toolkit/build/CMakeFiles/mpu6050_test.dir
+/home/aadityamukherjee/mechatronics-foundations/pico-sensor-toolkit/build/CMakeFiles/picotoolForceReconfigure.dir
+/home/aadityamukherjee/mechatronics-foundations/pico-sensor-toolkit/build/CMakeFiles/picotoolBuild.dir
 /home/aadityamukherjee/mechatronics-foundations/pico-sensor-toolkit/build/CMakeFiles/edit_cache.dir
 /home/aadityamukherjee/mechatronics-foundations/pico-sensor-toolkit/build/CMakeFiles/rebuild_cache.dir
 /home/aadityamukherjee/mechatronics-foundations/pico-sensor-toolkit/build/pico-sdk/CMakeFiles/edit_cache.dir

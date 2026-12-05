@@ -1,0 +1,40 @@
+.venv/
+.vscode/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env*
+.venv/
+.python-version
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor/temp files
+*.swp
+*~
+.DS_Store
+
+# Python caches
+.mypy_cache/
+.pytest_cache/
+coverage/
+htmlcov/
+
+# Build output
+build/
+**/build/
+
+# Pico SDK / generated files
+pico-sensor-toolkit/build/
+pico-sensor-toolkit/pico-sdk/
+pico-sensor-toolkit/picotool/
+pico-sensor-toolkit/pioasm/
+pico-sensor-toolkit/serial_data_capture.py
+
+# Local system files
+*.log
+*.tmp
+*.bak
