@@ -70,14 +70,6 @@ def main():
 
     mouse_pos = pygame.Vector2(BASE)
     theta1, theta2 = A1, A2
-    elbow, tip = forward_kinematics(theta1, theta2)
-    elbow = world_to_screen(elbow)
-    tip = world_to_screen(tip)
-    
-    screen.fill((30, 31, 34))
-    pygame.draw.line(screen, (255, 0, 255), BASE, elbow, 2)
-    pygame.draw.line(screen, (255, 0, 255), elbow, tip, 2)
-    pygame.display.flip()
 
 
     while running:
@@ -99,6 +91,8 @@ def main():
 
         pygame.draw.line(screen, (107, 212, 245), BASE, elbow, 5)
         pygame.draw.line(screen, (133, 245, 107), elbow, tip, 5)
+        pygame.draw.circle(screen, (223, 223, 223), elbow, 5, 5)
+        pygame.draw.circle(screen, (223, 223, 223), BASE, 5, 5)
 
 
         pygame.display.flip()
