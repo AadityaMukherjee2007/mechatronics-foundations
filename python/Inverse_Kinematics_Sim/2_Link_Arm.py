@@ -109,8 +109,8 @@ def main():
         else:
             old_elbow, old_tip = elbow, tip
 
-        pygame.draw.line(screen, (255, 0, 255), BASE, elbow, 3)
-        pygame.draw.line(screen, (255, 0, 255), elbow, tip, 3)
+        pygame.draw.line(screen, (107, 212, 245), BASE, elbow, 5)
+        pygame.draw.line(screen, (133, 245, 107), elbow, tip, 5)
 
 
         pygame.display.flip()
