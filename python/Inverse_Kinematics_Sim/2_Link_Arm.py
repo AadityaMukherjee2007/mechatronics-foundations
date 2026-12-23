@@ -14,16 +14,18 @@ font_param = pygame.font.SysFont(None, 20)
 
 pri_color = (220, 220, 220)
 
-x, y = 20, [20, 45, 70, 95, 120]
-labels = ["L1", "L2", "M1", "M2", "Mp"]
+x, y = 20, [20, 45, 70, 95, 120, 145]
+labels = ["L1", "L2", "M1", "M2", "Mp", "MAX_SPEED"]
 inputs = [pygame.Rect(x + 40, y - 2, 40, 20) for y in y]
+inputs[-1] = pygame.Rect(x + 120, y[-1] - 2, 40, 20)
 
 params = {
     "L1": 0.36,
     "L2": 0.30,
     "M1": 0.50,
     "M2": 0.40,
-    "Mp": 0.20
+    "Mp": 0.20,
+    "MAX_SPEED": 1.9
 }
 
 A1, A2 = math.radians(45), math.radians(45)
@@ -99,6 +101,9 @@ def lc(length):
 def lc2_dash(m2, mp, lc2, l2):
     return (m2 * lc2 + mp * l2) / (m2 + mp)
 
+def step_toward(current, target, max_step):
+    diff = math.atan2(math.sin(target - current), math.cos(target - current))
+    return current + max(-max_step, min(max_step, diff)) 
 
 # pygame functions
 
@@ -113,24 +118,35 @@ def param_inputs(active, typed):
         text = typed if is_active else f"{params[name]:g}"
         screen.blit(font_param.render(text, True, pri_color), (box.x + 4, box.y + 3))
 
-        unit = "m" if name.startswith("L") else "kg"
-        screen.blit(font.render(unit, True, pri_color), (x + 85, row_y))
+        shift = 85
+
+        if name.startswith("L"):
+            unit = "m" 
+        elif name == "MAX_SPEED":
+            unit = "rad/s" 
+            shift += 80
+        else: 
+            unit = "kg"
+
+        screen.blit(font.render(unit, True, pri_color), (x + shift, row_y))
 
 def print_torques(t1, t2):
     t1_label = font.render(f"τ1: {t1:.3} Nm", True, (pri_color))
     t2_label = font.render(f"τ2: {t2:.3} Nm", True, (pri_color))
-    screen.blit(t1_label, (20, 145))
-    screen.blit(t2_label, (20, 165))
+    screen.blit(t1_label, (20, 170))
+    screen.blit(t2_label, (20, 195))
 
 def main():
     running = True
 
     mouse_pos = pygame.Vector2(BASE)
     theta1, theta2 = A1, A2
+    target1, target2 = A1, A2
     active = None
     typed = ""
 
     while running:
+        dt = clock.tick(60) / 1000
         L1_px, L2_px = params["L1"] * SCALE, params["L2"] * SCALE
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -152,7 +168,7 @@ def main():
                     try:
                         value = float(typed)
                         if value > 0:
-                            params[labels[i]] = value
+                            params[labels[active]] = value
                     except ValueError:
                         pass
                     active = None
@@ -166,12 +182,15 @@ def main():
 
         if pygame.mouse.get_pressed()[0]:
             pos = pygame.mouse.get_pos()
-            print(pos)
             if not any (box.collidepoint(pos) for box in inputs) and pos[1] < BASE[1]:
                 mouse_pos = pos
-                theta1, theta2 = choose_angles(mouse_pos, L1_px, L2_px)
+                target1, target2 = choose_angles(mouse_pos, L1_px, L2_px)
 
         pygame.draw.circle(screen, (255, 0, 255), mouse_pos, 5, 2)
+
+        max_step = params["MAX_SPEED"] * dt
+        theta1 = step_toward(theta1, target1, max_step)
+        theta2 = step_toward(theta2, target2, max_step)
 
         elbow, tip = forward_kinematics(theta1, theta2, L1_px, L2_px)
         elbow = world_to_screen(elbow)
@@ -188,7 +207,6 @@ def main():
         print_torques(t1, t2)
 
         pygame.display.flip()
-        clock.tick(60)
 
     pygame.quit()
 
