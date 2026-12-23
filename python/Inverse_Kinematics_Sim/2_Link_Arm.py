@@ -91,8 +91,8 @@ def forward_kinematics(theta1, theta2, L1, L2):
 def motor_torques(m1, m2, mp, l1, l2, theta1, theta2):
     G = 9.80665
     lc2_d = lc2_dash(m2, mp, lc(l2), l2)
-    t1 = math.fabs(G * (m1 * lc(l1) * math.cos(theta1) + (m2 + mp) * (l1 * math.cos(theta1) + lc2_d * math.cos(theta1 + theta2))))
-    t2 = math.fabs(G * ((m2 + mp) * (lc2_d * math.cos(theta1 + theta2))))
+    t1 = G * (m1 * lc(l1) * math.cos(theta1) + (m2 + mp) * (l1 * math.cos(theta1) + lc2_d * math.cos(theta1 + theta2)))
+    t2 = G * ((m2 + mp) * (lc2_d * math.cos(theta1 + theta2)))
     return t1, t2
 
 def lc(length):
