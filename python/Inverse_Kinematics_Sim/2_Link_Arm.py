@@ -3,7 +3,7 @@ import pygame
 
 SCREEN_WIDTH = 1000
 SCREEN_HEIGHT = 500
-BASE = pygame.Vector2(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 + 100) 
+BASE = pygame.Vector2(SCREEN_WIDTH / 2, SCREEN_HEIGHT - 25) 
 SCALE = 500
 
 pygame.init()
@@ -98,7 +98,7 @@ def lc(length):
 
 def lc2_dash(m2, mp, lc2, l2):
     return (m2 * lc2 + mp * l2) / (m2 + mp)
-    
+
 
 # pygame functions
 
@@ -166,7 +166,8 @@ def main():
 
         if pygame.mouse.get_pressed()[0]:
             pos = pygame.mouse.get_pos()
-            if not any (box.collidepoint(pos) for box in inputs):
+            print(pos)
+            if not any (box.collidepoint(pos) for box in inputs) and pos[1] < BASE[1]:
                 mouse_pos = pos
                 theta1, theta2 = choose_angles(mouse_pos, L1_px, L2_px)
 
@@ -180,7 +181,8 @@ def main():
         pygame.draw.line(screen, (133, 245, 107), elbow, tip, 5)
         pygame.draw.circle(screen, (223, 223, 223), tip, 5, 5)
         pygame.draw.circle(screen, (223, 223, 223), elbow, 5, 5)
-        pygame.draw.circle(screen, (223, 223, 223), BASE, 5, 5)
+        # pygame.draw.circle(screen, (223, 223, 223), BASE, 5, 5)
+        pygame.draw.line(screen, (223, 223, 223), (BASE[0] - 50, BASE[1]), (BASE[0] + 50, BASE[1]), 5)
 
         t1, t2 = motor_torques(params["M1"], params["M2"], params["Mp"], params["L1"], params["L2"], theta1, theta2)
         print_torques(t1, t2)
