@@ -59,9 +59,9 @@ $$p_{\text{tip}} = (L_1\cos\theta_1 + L_2\cos\varphi_2,\ L_1\sin\theta_1 + L_2\s
 
 $$D = \cos\theta_2 = \frac{x^2 + y^2 - L_1^2 - L_2^2}{2L_1L_2}$$
 
-$$\theta_2 = \atan2\left(\pm\sqrt{1 - D^2},\ D\right)$$
+$$\theta_2 = atan2\left(\pm\sqrt{1 - D^2},\ D\right)$$
 
-$$\theta_1 = \atan2(y, x) - \atan2(L_2\sin\theta_2,\ L_1 + L_2\cos\theta_2)$$
+$$\theta_1 = atan2(y, x) - atan2(L_2\sin\theta_2,\ L_1 + L_2\cos\theta_2)$$
 
 The $\pm$ gives the two elbow solutions.
 
